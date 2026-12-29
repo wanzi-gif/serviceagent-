@@ -53,9 +53,17 @@
 
 ## 网页界面展示
 
-| 界面 1 | 界面 2 | 界面 3 |
-|---|---|---|
-| <img src="网页1.png" alt="网页界面 1" width="100%"> | <img src="网页2.png" alt="网页界面 2" width="100%"> | <img src="网页3.png" alt="网页界面 3" width="100%"> |
+### 界面 1
+
+<img src="网页1.png" alt="网页界面 1" width="100%">
+
+### 界面 2
+
+<img src="网页2.png" alt="网页界面 2" width="100%">
+
+### 界面 3
+
+<img src="网页3.png" alt="网页界面 3" width="100%">
 
 ## 快速开始
 
