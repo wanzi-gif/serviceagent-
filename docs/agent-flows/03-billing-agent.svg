@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1160" viewBox="0 0 1760 1160">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="28" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700" fill="#39769A">C</text>
+<text x="88" y="24" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="700" fill="#243B50">账单核验与售后说明</text>
+<text x="88" y="76" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">BillingAgent · execution_mode = native</text>
+<text x="1720" y="36" dy="0.88em" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#39769A">原生 Tool Calling</text>
+<polyline points="40,111 1720,111" fill="none" stroke="#A4B6C5" stroke-width="1" stroke-linejoin="round"/>
+<rect x="40" y="134" width="1680" height="65" rx="9" fill="#F1F5F8" stroke="#F1F5F8" stroke-width="1.5"/>
+<text x="62" y="155" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#60788D">执行约束：最多 3 次模型调用；单次响应可包含多个工具，按顺序执行；业务步骤由提示词引导。</text>
+<text x="40" y="214" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#60788D">01  输入与角色上下文</text>
+<text x="395" y="214" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#60788D">02  原生工具调用循环</text>
+<text x="835" y="214" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#60788D">03  工具校验与执行</text>
+<text x="1410" y="214" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#60788D">04  回答与返回</text>
+<rect x="40" y="272" width="300" height="227" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="62" y="292" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">本轮请求快照</text>
+<text x="62" y="337" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">用户消息 / 背景信息</text>
+<text x="62" y="372" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">结构化实体 entities</text>
+<text x="62" y="407" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">意图 / 紧急度 / 置信度</text>
+<text x="62" y="442" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">订单号、金额、日期</text>
+<rect x="40" y="548" width="300" height="203" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="62" y="568" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">系统提示与角色输入</text>
+<text x="62" y="613" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">账单场景与核验字段</text>
+<text x="62" y="645" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">缺少订单号/金额的提示</text>
+<text x="62" y="677" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">匹配当前角色的 Skills</text>
+<text x="62" y="709" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">拼入 system prompt</text>
+<rect x="40" y="809" width="300" height="171" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="62" y="829" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">执行上限</text>
+<text x="62" y="874" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">最多 3 次 LLM 调用</text>
+<text x="62" y="908" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">不是最多 3 个工具</text>
+<text x="62" y="942" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">用尽后不追加收尾调用</text>
+<rect x="395" y="272" width="385" height="225" rx="9" fill="#39769A" stroke="#39769A" stroke-width="1.5"/>
+<text x="587.5" y="294" dy="0.88em" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" fill="#FFFFFF">原生工具调用模型</text>
+<text x="587.5" y="340" dy="0.88em" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#FFFFFF">system + messages + tools</text>
+<rect x="415" y="381" width="345" height="48" rx="5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="587.5" y="394" dy="0.88em" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#39769A">messages.create(...)</text>
+<text x="587.5" y="454" dy="0.88em" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#FFFFFF">返回文本或 tool_use 块</text>
+<rect x="395" y="546" width="385" height="111" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="417" y="566" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">响应含 tool_use？</text>
+<text x="417" y="611" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">无：取文本；有：进入工具执行</text>
+<rect x="835" y="365" width="520" height="133" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="857" y="385" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">统一工具执行网关</text>
+<text x="857" y="430" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">本 Agent 白名单 + 参数必填 / 类型校验</text>
+<text x="857" y="462" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">异常转错误结果；记录每次工具轨迹</text>
+<rect x="835" y="548" width="520" height="212" rx="9" fill="#FFFFFF" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="857" y="565" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#243B50">check_billing_fields</text>
+<text x="857" y="596" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">检查订单号、金额、日期、支付渠道</text>
+<text x="857" y="629" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#243B50">compare_amounts</text>
+<text x="857" y="660" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">仅对传入金额作差，不判定重复扣款</text>
+<text x="857" y="693" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#243B50">search_knowledge_base</text>
+<text x="857" y="724" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">检索退款 / 发票 / 订阅等政策</text>
+<rect x="1410" y="272" width="310" height="226" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="1432" y="292" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">面向用户的回答</text>
+<text x="1432" y="337" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">需核验的信息</text>
+<text x="1432" y="372" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">当前可判断的事实</text>
+<text x="1432" y="407" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">下一步与时效边界</text>
+<text x="1432" y="442" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">需人工审核时说明</text>
+<rect x="1410" y="550" width="310" height="165" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="1432" y="570" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">返回 Orchestrator</text>
+<text x="1432" y="615" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">AgentResponse</text>
+<text x="1432" y="644" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">内容 / 工具轨迹 / 耗时</text>
+<text x="1432" y="673" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">文本关键词产生升级标记</text>
+<rect x="1410" y="790" width="310" height="215" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="1432" y="810" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">账单能力边界</text>
+<text x="1432" y="855" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">工具不连接支付系统</text>
+<text x="1432" y="888" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">缺少字段由模型决定追问</text>
+<text x="1432" y="921" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">字段检查不是强制闸门</text>
+<text x="1432" y="954" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">实际退款需人工审核</text>
+<rect x="395" y="861" width="960" height="90" rx="9" fill="#FBF5E9" stroke="#A67528" stroke-width="1.5"/>
+<text x="417" y="881" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#A67528">预算耗尽 / 模型异常 → success = false</text>
+<text x="417" y="926" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">由 Orchestrator 尝试 GeneralAgent 降级。</text>
+<rect x="395" y="984" width="960" height="72" rx="9" fill="#F1F5F8" stroke="#F1F5F8" stroke-width="1.5"/>
+<text x="415" y="995" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" fill="#243B50">提示词内的业务指导（不是代码强制状态机）</text>
+<text x="415" y="1027" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">场景确认 → 核验字段 → 区分金额 → 处理路径 → 升级判断</text>
+<polyline points="340,380 395,380" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="395.00,380.00 385.79,383.89 385.79,376.11" fill="#39769A"/>
+<polyline points="340,645 365,645 365,464 395,464" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="395.00,464.00 385.79,467.89 385.79,460.11" fill="#39769A"/>
+<polyline points="587,497 587,546" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="587.00,546.00 583.11,536.79 590.89,536.79" fill="#39769A"/>
+<polyline points="780,581 808,581 808,259 1565,259 1565,272" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="1565.00,272.00 1561.11,262.79 1568.89,262.79" fill="#39769A"/>
+<rect x="982" y="240" width="248.5" height="30" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="990" y="244" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#39769A">无 tool_use → 直接输出文本</text>
+<polyline points="780,622 810,622 810,430 835,430" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="835.00,430.00 825.79,433.89 825.79,426.11" fill="#39769A"/>
+<rect x="617" y="666" width="124.0" height="30" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="625" y="670" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#39769A">有：执行工具</text>
+<polyline points="1095,498 1095,548" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="1095.00,548.00 1091.11,538.79 1098.89,538.79" fill="#39769A"/>
+<polyline points="1095,760 1095,799 365,799 365,346 395,346" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="395.00,346.00 385.79,349.89 385.79,342.11" fill="#39769A"/>
+<rect x="397" y="771" width="374.9921875" height="31" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="405" y="775" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#39769A">tool_result 回灌 messages → 再调用模型</text>
+<polyline points="1565,498 1565,550" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="1565.00,550.00 1561.11,540.79 1568.89,540.79" fill="#39769A"/>
+<polyline points="780,647 818,647 818,842 875,842 875,861" fill="none" stroke="#A67528" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polygon points="875.00,861.00 871.11,851.79 878.89,851.79" fill="#A67528"/>
+<rect x="840" y="812" width="254.0" height="30" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="848" y="816" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#A67528">第 3 次仍请求工具 / 调用异常</text>
+<polyline points="1355,905 1382,905 1382,672 1410,672" fill="none" stroke="#A67528" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polygon points="1410.00,672.00 1400.79,675.89 1400.79,668.11" fill="#A67528"/>
+<polyline points="40,1091 1720,1091" fill="none" stroke="#A4B6C5" stroke-width="1" stroke-linejoin="round"/>
+<text x="40" y="1111" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#60788D">Trace  工具名 · 输入参数 · 调用/结果状态 · 知识命中 · 来源摘要 · 耗时 · 缓存/重排/降级 · 错误</text>
+<text x="1720" y="1136" dy="0.88em" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#60788D">ServiceAgent · 当前代码实现 / 非规划架构</text>
+</svg>

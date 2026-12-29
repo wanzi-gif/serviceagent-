@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="EchoMind — 多 Agent 智能客服运行时" width="100%">
+<img src="ServiceAgent-全链路流程图.png" alt="ServiceAgent 全链路流程图" width="100%">
 
 <br>
 
@@ -22,9 +22,11 @@
 
 ---
 
+**项目已上线**：在线演示地址 <https://serviceagent.traesite.cn/>（静态演示版，无需启动本地环境即可查看对话、帮助中心与服务报告界面）。
+
 一次对话经过 **记忆读取 → 意图识别 → 按意图预检索 → Agent 路由与执行 → 记忆写回**。Agent 执行期间可按需调用工具，监控定时汇总指标，对话评测可通过独立接口触发。
 
-> [`EchoMind学习指南.md`](EchoMind学习指南.md) 提供了按请求链路读代码的 7 天学习路径，以及两个容易理解错的字段口径（`latency_ms`、`knowledge_used`）。
+> [`ServiceAgent学习指南.md`](ServiceAgent学习指南.md) 提供了按请求链路读代码的 7 天学习路径，以及两个容易理解错的字段口径（`latency_ms`、`knowledge_used`）。
 
 ## 核心能力
 
@@ -41,27 +43,19 @@
 
 ## 分层架构
 
-<div align="center">
-<img src="assets/architecture.svg" alt="EchoMind 分层架构" width="100%">
-</div>
-
 系统按 API 接入、编排、Agent、工具、记忆、监控和评测划分模块。
 
 ## 核心链路
-
-<div align="center">
-<img src="assets/pipeline.svg" alt="单条消息的完整链路" width="100%">
-</div>
 
 主要接口包括 `/chat`（对话）、`/search`（检索）、`/knowledge/add|upload|stats`（知识库）、`/skills` 和 `/skills/reload`（查看与热加载 Skills）、`/monitor`（监控摘要）、`/metrics`（指标）、`/trace/tool/{id}`（工具调用记录）以及 `/eval/run`（评测）。
 
 `knowledge_used=true` 表示预检索或 Agent 工具返回了真实知识片段。执行记录可查看片段来源和降级状态。工具 Trace 默认在内存保留最近 200 条请求记录，进程重启后重新累积。
 
-## 运行展示
+## 网页界面展示
 
-![EchoMind 运行截图：左侧是退款对话，右侧显示意图识别、账单 Agent 路由和命中的退款政策](assets/echomind-runtime.jpg)
-
-本地运行示例中，用户询问退款到账时间，账单 Agent 根据命中的《退款政策》回答审核通过后 5–7 个工作日退回原支付账户。右侧执行记录可展开核对原文。
+| 界面 1 | 界面 2 | 界面 3 |
+|---|---|---|
+| <img src="网页1.png" alt="网页界面 1" width="100%"> | <img src="网页2.png" alt="网页界面 2" width="100%"> | <img src="网页3.png" alt="网页界面 3" width="100%"> |
 
 ## 快速开始
 
@@ -75,7 +69,7 @@ Windows 可通过本机 Ollama、Redis 和预编译版 ChromaDB 启动 Python �
 ### 方式一：启动后端全家桶（API + Redis + ChromaDB + Prometheus + Nginx）
 
 ```bash
-cd EchoMind
+cd ServiceAgent
 cp .env.example .env      # 编辑 .env，填入 ANTHROPIC_API_KEY
 docker compose up -d --build
 ```
@@ -93,9 +87,9 @@ docker compose up -d --build
 ### 方式二：启动前端 + 网关（前端界面 + 后端 + Redis + ChromaDB）
 
 ```bash
-cd EchoMindFrontend
+cd ServiceAgentFrontend
 # 关键：compose 从当前目录 .env 或 shell 环境读取 ANTHROPIC_API_KEY
-cp ../EchoMind/.env .env     # 或 export ANTHROPIC_API_KEY=sk-xxx
+cp ../ServiceAgent/.env .env     # 或 export ANTHROPIC_API_KEY=sk-xxx
 docker compose up -d --build
 ```
 
@@ -116,19 +110,19 @@ ANTHROPIC_API_KEY=your_key
 ### 后端（Python 3.12）
 
 ```bash
-cd EchoMind
+cd ServiceAgent
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 pytest tests/ -v          # 回归测试用假 LLM + 假 ChromaDB，不访问外部服务
 ```
 
-- 记忆与知识库在实例初始化时才加载 `chromadb`。离线回归测试使用假存储、假 LLM，可在未安装 ChromaDB 时执行。Windows 原生运行使用 [独立依赖清单](EchoMind/requirements-windows.txt)。
+- 记忆与知识库在实例初始化时才加载 `chromadb`。离线回归测试使用假存储、假 LLM，可在未安装 ChromaDB 时执行。Windows 原生运行使用 [独立依赖清单](ServiceAgent/requirements-windows.txt)。
 - CLI 调试模式（需本机 Redis 和 API Key）：`python -m api.main --cli`
 
 ### 前端（Node 22）
 
 ```bash
-cd EchoMindFrontend
+cd ServiceAgentFrontend
 npm install
 npm run dev               # http://localhost:5173，/api 代理到 localhost:8000
 # 后端端口不是 8000 时：API_PROXY_TARGET=http://localhost:9000 npm run dev
@@ -142,9 +136,9 @@ npm run dev               # http://localhost:5173，/api 代理到 localhost:800
 ## 仓库结构
 
 ```
-EchoMind/
-├── assets/                     # 本 README 使用的配图（深色主题）
-├── EchoMind/                   # 后端：多 Agent 编排、意图识别、RAG、记忆、监控、评测
+ServiceAgent/
+├── assets/                     # 文档配图
+├── ServiceAgent/                   # 后端：多 Agent 编排、意图识别、RAG、记忆、监控、评测
 │   ├── api/main.py             #   FastAPI 入口，所有接口在此收口
 │   ├── agents/                 #   Orchestrator + General/Technical/Billing/Escalation
 │   ├── core/                   #   意图识别、LLM 工具、Skills 加载
@@ -155,68 +149,49 @@ EchoMind/
 │   ├── skills/                 #   可被热加载的技能包
 │   ├── tests/                  #   45 passed（离线回归）
 │   └── wiki/                   #   全套技术文档 + 架构图
-├── EchoMindFrontend/           # Vue 3 + Vite 调试界面
+├── ServiceAgentFrontend/           # Vue 3 + Vite 调试界面
 │   └── src/                    #   App.vue、RequestInspector.vue、EvaluationDetails.vue 等
 ├── Local.ps1                   # Windows 本地服务启动、停止和状态检查
 ├── WINDOWS_LOCAL.md            # Windows 部署、验证和日志位置
-└── EchoMind学习指南.md           # 按请求链路读代码的 7 天路径
+└── ServiceAgent学习指南.md           # 按请求链路读代码的 7 天路径
 ```
 
 | 目录 | 内容 | 定位 |
 |---|---|---|
-| `EchoMind/` | Python/FastAPI 后端 | 核心实现 |
-| `EchoMindFrontend/` | Vue 3 + Vite 调试界面：聊天、知识库管理、Skills 热加载、评测、Trace 查看 | 演示界面 |
-| `EchoMind学习指南.md` | 按请求链路读代码的 7 天学习路径 | 学习入口 |
+| `ServiceAgent/` | Python/FastAPI 后端 | 核心实现 |
+| `ServiceAgentFrontend/` | Vue 3 + Vite 调试界面：聊天、知识库管理、Skills 热加载、评测、Trace 查看 | 演示界面 |
+| `ServiceAgent学习指南.md` | 按请求链路读代码的 7 天学习路径 | 学习入口 |
 
 ## 文档导航
 
 | 文档 | 内容 |
 |---|---|
-| [`EchoMind/README.md`](EchoMind/README.md) | 后端详解：架构、接口、运行时组件 |
+| [`ServiceAgent/README.md`](ServiceAgent/README.md) | 后端详解：架构、接口、运行时组件 |
 | [`WINDOWS_LOCAL.md`](WINDOWS_LOCAL.md) | Windows 原生部署、真实服务验证与日志位置 |
-| [`EchoMindFrontend/README.md`](EchoMindFrontend/README.md) | 前端详解：三种部署模式下 `/api` 的指向 |
-| [`EchoMind/wiki/技术亮点.md`](EchoMind/wiki/技术亮点.md) | 关键技术点与设计动机 |
-| [`EchoMind/wiki/重点代码.md`](EchoMind/wiki/重点代码.md) | 逐模块代码导读 |
-| [`EchoMind/wiki/业务流程说明.md`](EchoMind/wiki/业务流程说明.md) | 业务视角的流程说明 |
-| [`EchoMind/wiki/完整使用指南.md`](EchoMind/wiki/完整使用指南.md) | 全功能操作手册 |
-| [`EchoMind/2026.08.29改动说明.md`](EchoMind/2026.08.29改动说明.md) | 多 Agent 编排重构记录 |
-| [`EchoMind学习指南.md`](EchoMind学习指南.md) | 7 天读码路径 |
+| [`ServiceAgentFrontend/README.md`](ServiceAgentFrontend/README.md) | 前端详解：三种部署模式下 `/api` 的指向 |
+| [`ServiceAgent/wiki/技术亮点.md`](ServiceAgent/wiki/技术亮点.md) | 关键技术点与设计动机 |
+| [`ServiceAgent/wiki/重点代码.md`](ServiceAgent/wiki/重点代码.md) | 逐模块代码导读 |
+| [`ServiceAgent/wiki/业务流程说明.md`](ServiceAgent/wiki/业务流程说明.md) | 业务视角的流程说明 |
+| [`ServiceAgent/wiki/完整使用指南.md`](ServiceAgent/wiki/完整使用指南.md) | 全功能操作手册 |
+| [`ServiceAgent/2026.08.29改动说明.md`](ServiceAgent/2026.08.29改动说明.md) | 多 Agent 编排重构记录 |
+| [`ServiceAgent学习指南.md`](ServiceAgent学习指南.md) | 7 天读码路径 |
 
 ### 用工作台演示一条请求
 
 在「对话」点击「查询退款政策」，对照回答和右侧执行记录。面板从 API 和工具 Trace 展示意图、主辅路由、预检索状态和命中片段。点击历史回复下的「查看执行记录」可切回该轮，路由原因和原始回包可按需展开。知识库视图区分真实片段和降级状态，评测视图分开呈现意图标注对照、对话模型评分及异常项。
 
-<details>
-<summary><b>架构图集（6 张，展开查看）</b></summary>
-
-<br>
-
-| 整体架构 | 对话链路 |
-|---|---|
-| ![整体架构](EchoMind/wiki/assets/architecture/01-overall-architecture.svg) | ![对话链路](EchoMind/wiki/assets/architecture/02-chat-flow.svg) |
-
-| Agent 与 Skills | 数据存储 |
-|---|---|
-| ![Agent 与 Skills](EchoMind/wiki/assets/architecture/03-agent-skills.svg) | ![数据存储](EchoMind/wiki/assets/architecture/04-data-storage.svg) |
-
-| 监控与评测 | 部署拓扑 |
-|---|---|
-| ![监控与评测](EchoMind/wiki/assets/architecture/05-monitor-eval.svg) | ![部署拓扑](EchoMind/wiki/assets/architecture/06-deployment.svg) |
-
-</details>
-
 ## 注意事项（跨机移植）
 
-- 后端、前端和文档都在 [ParkChoa6/EchoMind](https://github.com/ParkChoa6/EchoMind) 中维护。[参考仓库](https://github.com/TCcjx/EchoMind)。
+- 后端、前端和文档都在 [ParkChoa6/ServiceAgent](https://github.com/ParkChoa6/ServiceAgent) 中维护。[参考仓库](https://github.com/TCcjx/ServiceAgent)。
 - 在新机器上重新安装 Python 和前端依赖。Windows 按 [本地部署指南](WINDOWS_LOCAL.md) 使用独立依赖，Docker 使用各自的 Compose 配置。
-- **已知限制**：管理接口无鉴权，本文示例用于本机开发。Docker 的 Redis 默认密码 `echomind123` 为演示值，两套 Compose 会占用相同端口。Windows 原生部署使用单独的 ChromaDB 依赖版本。
+- **已知限制**：管理接口无鉴权，本文示例用于本机开发。Docker 的 Redis 默认密码 `serviceagent123` 为演示值，两套 Compose 会占用相同端口。Windows 原生部署使用单独的 ChromaDB 依赖版本。
 - 提交前检查暂存内容。密钥、`.env`、生成的数据、`.runtime/`、虚拟环境和前端依赖留在本地。可用 `.git/info/exclude` 保存个人忽略规则。
 
 ---
 
 <div align="center">
 
-**EchoMind** — 可观测、可评测、可降级的多 Agent 客服运行时。
+**ServiceAgent** — 可观测、可评测、可降级的多 Agent 客服运行时。
 
 </div>
 

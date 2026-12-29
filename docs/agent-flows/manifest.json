@@ -1,0 +1,34 @@
+[
+  {
+    "name": "01-general-agent",
+    "width": 1760,
+    "height": 1160,
+    "png_width": 3520,
+    "png_height": 2320,
+    "warnings": []
+  },
+  {
+    "name": "02-technical-agent-react",
+    "width": 1760,
+    "height": 1340,
+    "png_width": 3520,
+    "png_height": 2680,
+    "warnings": []
+  },
+  {
+    "name": "03-billing-agent",
+    "width": 1760,
+    "height": 1160,
+    "png_width": 3520,
+    "png_height": 2320,
+    "warnings": []
+  },
+  {
+    "name": "04-escalation-agent",
+    "width": 1760,
+    "height": 1160,
+    "png_width": 3520,
+    "png_height": 2320,
+    "warnings": []
+  }
+]

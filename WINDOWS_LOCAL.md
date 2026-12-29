@@ -1,6 +1,6 @@
 # Windows 本地部署
 
-这条启动路径用于在 Windows 上用本机模型学习和调试 EchoMind。后端依赖单独锁定为 ChromaDB 1.0.20，使用 Windows 预编译包。知识库、情景记忆和用户画像通过本机 Ollama 的 `bge-m3:latest` 生成向量，默认对话模型为 `qwen2:7b`。意图识别的独立向量分支沿用原项目实现。
+这条启动路径用于在 Windows 上用本机模型学习和调试 ServiceAgent。后端依赖单独锁定为 ChromaDB 1.0.20，使用 Windows 预编译包。知识库、情景记忆和用户画像通过本机 Ollama 的 `bge-m3:latest` 生成向量，默认对话模型为 `qwen2:7b`。意图识别的独立向量分支沿用原项目实现。
 
 ## 准备环境
 
@@ -12,9 +12,9 @@
 在仓库根目录执行：
 
 ```powershell
-uv venv --python 3.12 .\EchoMind\.venv
-uv pip install --python .\EchoMind\.venv\Scripts\python.exe -r .\EchoMind\requirements-windows.txt
-npm.cmd --prefix .\EchoMindFrontend ci
+uv venv --python 3.12 .\ServiceAgent\.venv
+uv pip install --python .\ServiceAgent\.venv\Scripts\python.exe -r .\ServiceAgent\requirements-windows.txt
+npm.cmd --prefix .\ServiceAgentFrontend ci
 .\Local.ps1 -Action Start -RedisExe 'C:\path\to\redis-server.exe' -WithFrontend
 ```
 
@@ -31,7 +31,7 @@ npm.cmd --prefix .\EchoMindFrontend ci
 
 ```powershell
 .\Local.ps1 -Action Status -WithFrontend
-.\EchoMind\.venv\Scripts\python.exe -X utf8 .\EchoMind\verify_local.py --via-frontend
+.\ServiceAgent\.venv\Scripts\python.exe -X utf8 .\ServiceAgent\verify_local.py --via-frontend
 .\Local.ps1 -Action Stop
 .\Local.ps1 -Action Start -RedisExe 'C:\path\to\redis-server.exe' -WithFrontend
 ```
@@ -41,8 +41,8 @@ npm.cmd --prefix .\EchoMindFrontend ci
 离线回归测试使用本地隔离环境：
 
 ```powershell
-uv pip install --python .\EchoMind\.venv\Scripts\python.exe pytest==8.3.4
-Push-Location .\EchoMind
+uv pip install --python .\ServiceAgent\.venv\Scripts\python.exe pytest==8.3.4
+Push-Location .\ServiceAgent
 .\.venv\Scripts\python.exe -m pytest -q
 Pop-Location
 ```

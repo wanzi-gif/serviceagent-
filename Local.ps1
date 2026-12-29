@@ -7,8 +7,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$backend = Join-Path $PSScriptRoot 'EchoMind'
-$frontendDir = Join-Path $PSScriptRoot 'EchoMindFrontend'
+$backend = Join-Path $PSScriptRoot 'ServiceAgent'
+$frontendDir = Join-Path $PSScriptRoot 'ServiceAgentFrontend'
 $runtime = Join-Path $PSScriptRoot '.runtime/windows'
 $registry = Join-Path $runtime 'processes.json'
 $python = Join-Path $backend '.venv/Scripts/python.exe'
@@ -79,7 +79,7 @@ foreach ($exe in @($python, $chromaExe, $RedisExe)) {
 if ($WithFrontend) {
     $node = (Get-Command node.exe).Source
     if (-not (Test-Path -LiteralPath (Join-Path $frontendDir 'node_modules/vite/bin/vite.js'))) {
-        throw 'Frontend dependencies missing. Run npm.cmd ci in EchoMindFrontend.'
+        throw 'Frontend dependencies missing. Run npm.cmd ci in ServiceAgentFrontend.'
     }
 }
 
@@ -95,8 +95,8 @@ $settings = @{
     ANTHROPIC_API_KEY = 'ollama'
     ANTHROPIC_BASE_URL = $ollama
     ANTHROPIC_MODEL = $Model
-    ECHOMIND_OLLAMA_URL = $ollama
-    ECHOMIND_OLLAMA_EMBED_MODEL = $embeddingModel
+    SERVICEAGENT_OLLAMA_URL = $ollama
+    SERVICEAGENT_OLLAMA_EMBED_MODEL = $embeddingModel
     REDIS_URL = 'redis://127.0.0.1:16380/0'
     CHROMA_HOST = '127.0.0.1'
     CHROMA_PORT = '18011'
@@ -105,7 +105,7 @@ $settings = @{
     ALERT_WEBHOOK_URL = ''
     PROMETHEUS_PORT = '0'
     EVAL_BASELINE_PATH = (Join-Path $runtime 'eval/baseline.json')
-    ECHOMIND_SKILLS_DIR = (Join-Path $backend 'skills')
+    SERVICEAGENT_SKILLS_DIR = (Join-Path $backend 'skills')
     PYTHONUTF8 = '1'
     API_PROXY_TARGET = $api
 }
@@ -132,11 +132,11 @@ try {
     Test-Redis
     $apiProcess = Start-Component 'api' $python '-m uvicorn api.main:app --host 127.0.0.1 --port 18010' $backend
     $null = Wait-Service "$api/health" 'api' $apiProcess
-    "EchoMind ready at $api/docs"
+    "ServiceAgent ready at $api/docs"
     if ($WithFrontend) {
         $webProcess = Start-Component 'frontend' $node 'node_modules/vite/bin/vite.js --host 127.0.0.1 --port 15174 --strictPort' $frontendDir
         $null = Wait-Service "$frontend/api/health" 'frontend' $webProcess
-        "EchoMind frontend ready at $frontend"
+        "ServiceAgent frontend ready at $frontend"
     }
 } catch {
     Stop-Owned

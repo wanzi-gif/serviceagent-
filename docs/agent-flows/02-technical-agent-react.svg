@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1340" viewBox="0 0 1760 1340">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="28" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700" fill="#39769A">B</text>
+<text x="88" y="24" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="700" fill="#243B50">技术诊断的显式 ReAct 循环</text>
+<text x="88" y="76" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">TechnicalAgent · execution_mode = react</text>
+<text x="1720" y="36" dy="0.88em" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#39769A">JSON ReAct</text>
+<polyline points="40,111 1720,111" fill="none" stroke="#A4B6C5" stroke-width="1" stroke-linejoin="round"/>
+<rect x="40" y="134" width="1680" height="65" rx="9" fill="#F1F5F8" stroke="#F1F5F8" stroke-width="1.5"/>
+<text x="62" y="155" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#60788D">执行约束：最多 3 个决策步；每步最多 1 个工具；按需增加格式修正和强制收尾调用。</text>
+<text x="40" y="214" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#60788D">01  诊断输入</text>
+<text x="380" y="214" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#60788D">02  模型决策与解析</text>
+<text x="900" y="214" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#60788D">03  动作与工具执行</text>
+<text x="1440" y="214" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#60788D">04  输出与降级</text>
+<rect x="40" y="272" width="280" height="258" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="62" y="292" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">诊断请求快照</text>
+<text x="62" y="337" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">用户消息 / 背景</text>
+<text x="62" y="371" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">结构化错误码</text>
+<text x="62" y="405" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">运行环境提示</text>
+<text x="62" y="439" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">意图与紧急度</text>
+<text x="62" y="473" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">角色输入契约</text>
+<rect x="40" y="582" width="280" height="188" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="62" y="602" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">ReAct 系统提示</text>
+<text x="62" y="647" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">角色职责 + 动态 Skills</text>
+<text x="62" y="682" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">文本形式的工具目录</text>
+<text x="62" y="717" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">要求 action / final JSON</text>
+<rect x="40" y="833" width="280" height="238" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="62" y="853" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">诊断与安全边界</text>
+<text x="62" y="898" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">错误码来自本地映射</text>
+<text x="62" y="931" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">排障计划是建议步骤</text>
+<text x="62" y="964" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">未读取真实后台日志</text>
+<text x="62" y="997" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">不执行远程修复</text>
+<text x="62" y="1030" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">不索要密码或完整密钥</text>
+<rect x="380" y="272" width="450" height="170" rx="9" fill="#39769A" stroke="#39769A" stroke-width="1.5"/>
+<text x="605" y="292" dy="0.88em" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" fill="#FFFFFF">模型生成决策 JSON</text>
+<text x="605" y="337" dy="0.88em" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#FFFFFF">system + messages（工具目录在文本中）</text>
+<rect x="400" y="380" width="410" height="42" rx="5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="605" y="391" dy="0.88em" text-anchor="middle" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#39769A">messages.create（不传 tools）</text>
+<rect x="380" y="500" width="450" height="110" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="402" y="520" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">解析 action / final_answer</text>
+<text x="402" y="565" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">非空 final_answer 优先；否则解析工具与参数</text>
+<rect x="380" y="670" width="450" height="110" rx="9" fill="#FBF5E9" stroke="#A67528" stroke-width="1.5"/>
+<text x="402" y="690" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#A67528">格式错误 → 本步额外修正 1 次</text>
+<text x="402" y="735" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">追加格式提示，再调用模型并重新解析</text>
+<rect x="380" y="868" width="450" height="191" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="402" y="888" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">循环终止条件</text>
+<text x="402" y="933" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">正常决策步最多 3 步</text>
+<text x="402" y="964" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">同工具同参数的重复请求也占步</text>
+<text x="402" y="995" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">达到步数 / 连续 2 次重复 → 收尾</text>
+<text x="402" y="1026" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">修正与收尾不计入这 3 步</text>
+<rect x="900" y="272" width="470" height="151" rx="9" fill="#FBF5E9" stroke="#A67528" stroke-width="1.5"/>
+<text x="922" y="292" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#A67528">强制收尾：再调用一次模型</text>
+<text x="922" y="337" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">要求仅输出 final_answer，不再执行工具</text>
+<text x="922" y="369" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">若仍返回 action / 格式错误 → 处理失败</text>
+<rect x="900" y="500" width="470" height="111" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="922" y="520" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">去重：工具名 + 规范化参数</text>
+<text x="922" y="565" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">重复则不执行，返回错误 Observation</text>
+<rect x="900" y="670" width="470" height="111" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="922" y="690" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">统一工具执行网关</text>
+<text x="922" y="735" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">白名单 / 参数校验 / 异常转结果 / Trace</text>
+<rect x="900" y="850" width="470" height="221" rx="9" fill="#FFFFFF" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="922" y="869" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#243B50">lookup_error_code</text>
+<text x="922" y="902" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">错误码解释与排查方向</text>
+<text x="922" y="934" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#243B50">build_diagnostic_plan</text>
+<text x="922" y="967" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">生成低风险排查计划</text>
+<text x="922" y="999" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#243B50">search_knowledge_base</text>
+<text x="922" y="1032" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">检索技术知识与解决方案</text>
+<rect x="1440" y="272" width="280" height="258" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="1462" y="292" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">最终技术回答</text>
+<text x="1462" y="337" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">现象与可能原因</text>
+<text x="1462" y="371" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">编号排查步骤</text>
+<text x="1462" y="405" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">如何验证结果</text>
+<text x="1462" y="439" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">还需补充的信息</text>
+<text x="1462" y="473" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">必要时建议升级</text>
+<rect x="1440" y="594" width="280" height="166" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="1462" y="614" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">返回 Orchestrator</text>
+<text x="1462" y="659" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">AgentResponse</text>
+<text x="1462" y="691" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">内容 / 轨迹 / 耗时</text>
+<text x="1462" y="723" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">附 exit_reason</text>
+<rect x="1440" y="850" width="280" height="221" rx="9" fill="#FBF5E9" stroke="#A67528" stroke-width="1.5"/>
+<text x="1462" y="870" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#A67528">解析或执行失败</text>
+<text x="1462" y="915" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">success = false</text>
+<text x="1462" y="947" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">保留已有工具轨迹</text>
+<text x="1462" y="979" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">返回 Orchestrator</text>
+<text x="1462" y="1011" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" fill="#60788D">尝试 GeneralAgent 降级</text>
+<polyline points="320,348 380,348" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="380.00,348.00 370.79,351.89 370.79,344.11" fill="#39769A"/>
+<polyline points="320,680 338,680 338,407 380,407" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="380.00,407.00 370.79,410.89 370.79,403.11" fill="#39769A"/>
+<polyline points="605,442 605,500" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="605.00,500.00 601.11,490.79 608.89,490.79" fill="#39769A"/>
+<polyline points="830,531 858,531 858,259 1580,259 1580,272" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="1580.00,272.00 1576.11,262.79 1583.89,262.79" fill="#39769A"/>
+<rect x="1022" y="240" width="222.5" height="30" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1030" y="244" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#39769A">final_answer → 直接结束</text>
+<polyline points="830,571 900,571" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="900.00,571.00 890.79,574.89 890.79,567.11" fill="#39769A"/>
+<rect x="732" y="616" width="66.5" height="29" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="740" y="620" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#39769A">action</text>
+<polyline points="605,610 605,670" fill="none" stroke="#A67528" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polygon points="605.00,670.00 601.11,660.79 608.89,660.79" fill="#A67528"/>
+<rect x="612" y="626" width="106.0" height="30" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="620" y="630" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#A67528">格式不合法</text>
+<polyline points="830,723 847,723 847,398 830,398" fill="none" stroke="#A67528" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polygon points="830.00,398.00 839.21,394.11 839.21,401.89" fill="#A67528"/>
+<polyline points="605,780 605,814 1416,814 1416,883 1440,883" fill="none" stroke="#A67528" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polygon points="1440.00,883.00 1430.79,886.89 1430.79,879.11" fill="#A67528"/>
+<rect x="617" y="785" width="221.484375" height="30" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="625" y="789" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#A67528">修正仍失败：parse_error</text>
+<polyline points="1135,611 1135,670" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="1135.00,670.00 1131.11,660.79 1138.89,660.79" fill="#39769A"/>
+<rect x="1142" y="628" width="142.0" height="30" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1150" y="632" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#39769A">首次出现的动作</text>
+<polyline points="1135,781 1135,850" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="1135.00,850.00 1131.11,840.79 1138.89,840.79" fill="#39769A"/>
+<rect x="1142" y="824" width="127.5" height="30" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1150" y="828" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#39769A">执行 1 个工具</text>
+<polyline points="1370,561 1397,561 1397,1121 353,1121 353,320 380,320" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="380.00,320.00 370.79,323.89 370.79,316.11" fill="#39769A"/>
+<polyline points="1370,970 1397,970" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="1397.00,970.00 1387.79,973.89 1387.79,966.11" fill="#39769A"/>
+<rect x="492" y="1091" width="712.5078125" height="32" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="500" y="1095" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#39769A">Observation → messages → 下一步（工具结果 / 异常结果 / 重复请求提示）</text>
+<polyline points="1135,500 1135,423" fill="none" stroke="#A67528" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polygon points="1135.00,423.00 1138.89,432.21 1131.11,432.21" fill="#A67528"/>
+<rect x="1140" y="446" width="127.5" height="30" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1148" y="450" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#A67528">连续 2 次重复</text>
+<polyline points="830,954 878,954 878,350 900,350" fill="none" stroke="#A67528" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polygon points="900.00,350.00 890.79,353.89 890.79,346.11" fill="#A67528"/>
+<rect x="897" y="1143" width="499.5" height="32" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="905" y="1147" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#A67528">达到 3 步或连续重复时，停止工具执行，转强制收尾。</text>
+<polyline points="1370,335 1440,335" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="1440.00,335.00 1430.79,338.89 1430.79,331.11" fill="#39769A"/>
+<rect x="1374" y="299" width="50.0" height="29" rx="3" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="1382" y="303" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#39769A">有效</text>
+<polyline points="1370,392 1424,392 1424,935 1440,935" fill="none" stroke="#A67528" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polygon points="1440.00,935.00 1430.79,938.89 1430.79,931.11" fill="#A67528"/>
+<polyline points="1580,530 1580,594" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="1580.00,594.00 1576.11,584.79 1583.89,584.79" fill="#39769A"/>
+<polyline points="1580,850 1580,760" fill="none" stroke="#A67528" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polygon points="1580.00,760.00 1583.89,769.21 1576.11,769.21" fill="#A67528"/>
+<rect x="40" y="1194" width="1680" height="52" rx="9" fill="#F1F5F8" stroke="#F1F5F8" stroke-width="1.5"/>
+<text x="62" y="1209" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#243B50">与原生 Tool Calling 的关键区别：显式解析 JSON、单动作执行、Observation 回灌、动作去重、格式修正与强制收尾。</text>
+<polyline points="40,1271 1720,1271" fill="none" stroke="#A4B6C5" stroke-width="1" stroke-linejoin="round"/>
+<text x="40" y="1291" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#60788D">Trace  决策步 step · 工具名 / 参数 / 执行结果 · 知识来源 · 耗时；exit_reason：final_answer / max_steps / duplicate_action / parse_error</text>
+<text x="1720" y="1316" dy="0.88em" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#60788D">ServiceAgent · 当前代码实现 / 非规划架构</text>
+</svg>

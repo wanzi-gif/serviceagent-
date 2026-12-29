@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1160" viewBox="0 0 1760 1160">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="28" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700" fill="#39769A">D</text>
+<text x="88" y="24" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="700" fill="#243B50">人工升级标记与固定交接文本</text>
+<text x="88" y="76" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">EscalationAgent · 覆盖 handle()，直接执行确定性逻辑</text>
+<text x="1720" y="36" dy="0.88em" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#39769A">确定性模板</text>
+<polyline points="40,111 1720,111" fill="none" stroke="#A4B6C5" stroke-width="1" stroke-linejoin="round"/>
+<rect x="40" y="134" width="1680" height="65" rx="9" fill="#F1F5F8" stroke="#F1F5F8" stroke-width="1.5"/>
+<text x="62" y="155" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#60788D">当前路径：不调用 LLM，不执行工具，不构建动态 Skills 提示；escalate = true 只代表返回升级标记。</text>
+<text x="40" y="214" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#60788D">01  请求入口</text>
+<text x="475" y="214" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#60788D">02  字段提取</text>
+<text x="910" y="214" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#60788D">03  固定模板</text>
+<text x="1345" y="214" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" fill="#60788D">04  返回结果</text>
+<rect x="40" y="285" width="375" height="267" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="62" y="305" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">handle(req)</text>
+<text x="62" y="350" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">记录开始时间</text>
+<text x="62" y="385" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">stats.total += 1</text>
+<text x="62" y="420" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">读取请求中的：</text>
+<text x="62" y="455" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">intent / urgency / entities</text>
+<text x="62" y="490" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">其余背景不参与模板生成</text>
+<rect x="475" y="285" width="375" height="267" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="497" y="305" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">确定性提取与序列化</text>
+<text x="497" y="350" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">intent.value，缺省 unknown</text>
+<text x="497" y="385" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">urgency.name，缺省 UNKNOWN</text>
+<text x="497" y="420" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">entities，缺省空对象</text>
+<text x="497" y="455" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">json.dumps(...,</text>
+<text x="497" y="490" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">    ensure_ascii=False)</text>
+<rect x="910" y="285" width="375" height="267" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="932" y="305" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">直接拼接回复文本</text>
+<text x="932" y="350" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">人工升级处理的确认语</text>
+<text x="932" y="385" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">升级原因：意图 + 紧急度</text>
+<text x="932" y="420" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">已记录信息：实体 JSON</text>
+<text x="932" y="455" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">敏感信息保护提示</text>
+<text x="932" y="490" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">保守的后续核验说明</text>
+<rect x="1345" y="285" width="375" height="267" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="1367" y="305" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">AgentResponse</text>
+<text x="1367" y="350" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">success = true</text>
+<text x="1367" y="385" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">escalate = true</text>
+<text x="1367" y="420" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">tools_used = []</text>
+<text x="1367" y="455" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">content = 固定模板文本</text>
+<text x="1367" y="490" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">记录成功次数与耗时</text>
+<polyline points="415,415 475,415" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="475.00,415.00 465.79,418.89 465.79,411.11" fill="#39769A"/>
+<polyline points="850,415 910,415" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="910.00,415.00 900.79,418.89 900.79,411.11" fill="#39769A"/>
+<polyline points="1285,415 1345,415" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="1345.00,415.00 1335.79,418.89 1335.79,411.11" fill="#39769A"/>
+<rect x="1345" y="610" width="375" height="118" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="1367" y="630" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">返回 Orchestrator</text>
+<text x="1367" y="675" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">供编排层处理升级标记与最终响应</text>
+<polyline points="1532,552 1532,610" fill="none" stroke="#39769A" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="1532.00,610.00 1528.11,600.79 1535.89,600.79" fill="#39769A"/>
+<rect x="40" y="643" width="375" height="256" rx="9" fill="#F1F5F8" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="62" y="663" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">已声明 ≠ 实际执行</text>
+<text x="62" y="708" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">profile 中有角色与工具范围</text>
+<text x="62" y="743" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">get_tools() 中也有升级工具</text>
+<text x="62" y="778" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">但当前 handle() 没有调用它们</text>
+<text x="62" y="813" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">也不会进入 BaseAgent 的</text>
+<text x="62" y="848" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">LLM / Tool Calling 循环</text>
+<rect x="475" y="643" width="810" height="256" rx="9" fill="#FFFFFF" stroke="#A4B6C5" stroke-width="1.5"/>
+<text x="497" y="663" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="700" fill="#243B50">当前实际输出内容</text>
+<text x="497" y="708" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">我已将这个问题标记为人工升级处理。</text>
+<text x="497" y="743" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">升级原因：意图=…，紧急度=…</text>
+<text x="497" y="778" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">已记录信息：{…}</text>
+<text x="497" y="813" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">请不要发送密码、短信验证码或完整支付凭证；</text>
+<text x="497" y="848" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">人工客服会根据会话记录继续核验。</text>
+<rect x="1345" y="812" width="375" height="191" rx="9" fill="#FBF5E9" stroke="#A67528" stroke-width="1.5" stroke-dasharray="9 7"/>
+<polyline points="1354,812 1711,812" fill="none" stroke="#A67528" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polyline points="1720,821 1720,994" fill="none" stroke="#A67528" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polyline points="1711,1003 1354,1003" fill="none" stroke="#A67528" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<polyline points="1345,994 1345,821" fill="none" stroke="#A67528" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<text x="1367" y="834" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" fill="#A67528">真实人工系统：尚未接入</text>
+<text x="1367" y="881" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">没有创建实际工单</text>
+<text x="1367" y="914" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">没有接入人工队列或 Webhook</text>
+<text x="1367" y="947" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#60788D">可在后续版本增加外部交接</text>
+<polyline points="1532,728 1532,786" fill="none" stroke="#A67528" stroke-width="2" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<text x="1546" y="753" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400" fill="#A67528">扩展位置</text>
+<polyline points="1522,778 1542,798" fill="none" stroke="#A67528" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="1542,778 1522,798" fill="none" stroke="#A67528" stroke-width="2" stroke-linejoin="round"/>
+<rect x="40" y="959" width="1245" height="79" rx="9" fill="#F1F5F8" stroke="#F1F5F8" stroke-width="1.5"/>
+<text x="62" y="974" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" fill="#243B50">内部差异：这是一段固定业务逻辑，没有模型决策，也没有动作—观察循环。</text>
+<text x="62" y="1010" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#60788D">升级文本不等于真实人工接单；目前的执行结果是“生成说明 + 返回标记”。</text>
+<polyline points="40,1091 1720,1091" fill="none" stroke="#A4B6C5" stroke-width="1" stroke-linejoin="round"/>
+<text x="40" y="1111" dy="0.88em" text-anchor="start" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400" fill="#60788D">统计  请求次数 · 成功次数 · 总耗时；此 handle 不产生工具调用轨迹。蓝色实线：实际流程；琥珀色虚线：异常 / 未接入边界。</text>
+<text x="1720" y="1136" dy="0.88em" text-anchor="end" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400" fill="#60788D">ServiceAgent · 当前代码实现 / 非规划架构</text>
+</svg>
